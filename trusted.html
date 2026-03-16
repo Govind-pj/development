@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trust Arc</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+}
+.header{
+  background-color: #21323a;
+  padding:1px;
+  height:20px
+  
+   }
+.navbar{
+  
+  background-color: #ffffff;
+  display: flex;
+  align-items:center;
+  padding: 10px 20px;
+  }
+.logo{
+  font-family:'Dancing script';
+  font-size:22px;
+  font-weight:bold;
+  padding:10px 40px 10px 40px;
+}
+.navbar a{
+  position:relative;
+  
+  color: black;
+  text-decoration: none;
+  padding: 10px 30px 10px 60px ;
+  display: block;
+}
+.dropdown{
+  position: relative;
+ 
+}
+.dropdown-content{
+  display: none;
+  position: absolute;
+  width:150px;
+  
+  background-color: white;
+  min-width: 168px;
+}
+
+.dropdown-content a{
+  color: black;
+  padding: 10px;
+}
+.dropdown:hover .dropdown-content{
+  display: block;
+}
+
+.navbar a:hover{
+  background-color: #ddd;
+}
+
+.dropdown-content a:hover{
+  background-color: #ddd;
+  
+  
+}
+
+.signup{
+  position:relative;
+  right:20px;
+  padding:10px 30px 10px 40px;
+  margin-left:auto;
+  min-width: 120px;
+  text-align:center;
+  
+  }
+.signup a{
+  background:#20303d;
+  border-radius:20px;
+  padding:10px;
+  color:white;
+  }
+.signup a:hover{
+  background:#004458 ;
+  }
+.content {
+  background:linear-gradient(to right,#528c9a,#c9dee3);
+  padding: 10px;
+  height: 400px;
+  text-align:center; 
+  color:white;
+  
+  }
+
+.container{ 
+      background-color:#f3f3f1;
+      padding:40px 40px 40px 40px;
+      display:grid;
+      height:1380px;
+      grid-template-columns:repeat(2,1fr);
+      grid-template-rows:repeat(2,1fr);
+      row-gap:20px;
+      column-gap:0px;
+      }
+.box1{
+      display:grid;
+      justify-content:center;
+      align-items:center;
+      background-color:#ffffff;
+      padding:50px;
+      height:575px;
+      text-align:left;
+      }
+  .butt{
+     width:160px;
+     position:relative;
+     left:30px;
+     margin-top:10px;
+     padding:15px 15px ;
+     background:#192f3d;
+     border:none;
+     cursor:pointer;
+     border-radius:20px;
+     color:white;
+     
+     
+    }
+
+.box1 p{
+      font-family: Arial, Helvetica, sans-serif;
+      padding:10px 30px 10px 30px;
+      line-height: 1.8;
+      
+ }
+ .box1 h1{
+      font-family: "Times New Roman", Times, serif;
+      font-size:32px;
+      margin-bottom:0;
+      padding:10px 30px 10px 30px;
+      }
+.box2{
+      background-color:#eaedf2;
+      padding:50px;
+      text-align:center;
+      align-items:center;
+      height:575px;
+      }
+.box3{
+      background:linear-gradient(to right,#8daeb7,#c3dadf);
+      padding:50px;
+      text-align:center;
+      align-items:center;
+      height:575px;
+      }
+.box4{
+      display:grid;
+      justify-content:center;
+      background-color:#ffffff;
+      padding:50px;
+      align-items:center;
+      height:575px;
+      }
+.box4 h1{
+      font-family: "Times New Roman", Times, serif;
+      font-size:32px;
+      margin-bottom:0;
+      padding:10px 30px 10px 30px;
+}
+.box4 p{
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.8;
+      padding:10px 30px 10px 30px;
+}
+.article2{
+      
+      background:linear-gradient(to right,#a4c9d1,#6498a5);
+      padding: 10px;
+      height: 400px;
+      }
+
+
+.container1{
+  display: flex;
+  justify-content: space-between;
+  background: #f4f5f0;
+  color: black;
+  padding: 20px 20px 60px 20px;
+  
+
+
+}
+.boxx1{
+  padding:30px 40px 20px 60px;
+  font-family:'Dancing script';
+  font-size:22px;
+ 
+}
+.boxx2{
+  position:relative;
+  right:15px;
+  padding:20px 40px 20px 40px;
+  font-family:"Times New Roman",serif;
+  font-size:20px;
+  margin-bottom:10px;
+  text-align:left;
+  line-height: 2;
+  }
+  
+  .boxx2 ul{
+  list-style:none;
+  padding:0px;
+  }
+  .boxx3{
+  position:relative;
+  left:15px;
+  font-family:"Times New Roman",serif;
+  padding:30px 40px 20px 40px;
+  font-size:20px;
+  text-align:left;
+  
+  }
+  .boxx3 p{
+  min-width:100px;
+  }
+.boxx4{
+  display: flex;
+  flex-direction: column;
+  font-family:"Times New Roman",serif;
+  padding:30px 40px 0px 40px;
+  font-size:20px;
+  text-align:left;   
+}
+
+.btn{
+  width:250px;
+  margin-top: 10px;   
+  padding: 15px 15px;
+  background: #192f3d;
+  border: none;
+  cursor: pointer;
+  border-radius:20px;
+  color:white;
+
+}
+
+
+
+
+.footer{
+  display: flex;
+  justify-content: space-between;
+  padding: 30px;
+  background-color: #f4f5f0;
+  color: black;
+}
+
+.footer-box1{
+  padding:0px 40px 0px 50px;
+  width: 30%;
+}
+.footer-box2{
+  width: 30%;
+}
+
+
+.footer-box1 p, .footer-box2 p{
+ 
+  margin: 5px 0;
+  color:black;
+}
+
+.social a{
+  color: black;
+  font-size: 20px;
+  margin-right: 20px;
+  text-decoration: none;
+  position:relative;
+  right:20px;
+ }  
+
+
+</style>
+</head>
+<body>
+<div class="header"></div>
+  
+<nav>
+<div class="navbar"> 
+  <div class="logo">Trust Arch</div>
+
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  
+  <div class="dropdown">
+    <a href="#">Contact Us</a>
+    <div class="dropdown-content">
+      <a href="#">Email</a>
+      <a href="#">Phone</a>
+      <a href="#">Location</a>
+   </div>
+   
+    
+  </div>
+  <div class="signup">
+     <a href="#"> Sign Up</a>
+  </div>
+
+</div>
+</nav>
+<div class="content">
+  
+</div>
+
+
+ <div class="container">
+  
+   <div class="box1">
+       <h1>Get out arrows well<br>Styler it places.</h1>
+       <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Ren</p>
+       <button class="butt">Click Here</button>
+   </div>
+   <div class="box2"></div>
+   <div class="box3"></div>
+   <div class="box4">
+      <h1>Where can I get some?</h1>
+      <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable.</p>
+      <button class="butt">Click Here</button>
+      </div>
+</div>
+</div>
+<div class="article2"></div>
+    
+<div class="container1">
+
+  <div class="boxx1">
+    <h2>Trust Arch</h2>
+  </div>
+
+  <div class="boxx2">
+    <ul>
+      <li>Home</li>
+      <li>About</li>
+      <li>Contact</li>
+    </ul>
+  </div>
+
+  <div class="boxx3">
+    <p>It is a long established fact<br> that a reader will be distracted by the readable <br>content of a page when looking at <br>its layout</p>
+    
+    
+  </div>
+
+  <div class="boxx4">
+    <p>Contrary to popular belief, <br>Lorem Ipsum is not simply random text. <br>It has roots in a piece of classical<br> Latin literature from 45 BC,<br> making it over 2000 years old. </p>
+    <button class="btn">Click Here</button>
+  </div>
+
+</div>
+<footer class="footer"> 
+  <div class="footer-box1">
+    <p>TrustArc Construction Company </p>
+  </div>
+  <div class="footer-box2">
+   <p>copyright &copy; 2026</p>
+  </div>
+  <div class="footer-box social">
+    <a href="#"><i class="bi bi-facebook"></i></a>
+    <a href="#"><i class="bi bi-instagram"></i></a>
+    <a href="#"><i class="bi bi-twitter"></i></a>
+    <a href="#"><i class="bi bi-google"></i></a>
+    <a href="#"><i class="bi bi-whatsapp"></i></a>
+  </div> 
+</footer>
+</div>
+</body>
+</html>
+
+</body>
+</html>

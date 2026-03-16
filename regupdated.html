@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration</title>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+.container{
+width:80%;
+margin:auto;
+margin-top:60px;
+border-radius:10px;
+border:1px solid #ccc;
+padding:20px;
+background-color:#edecd9;
+}
+
+.registration{
+text-align:center;
+color:skyblue;
+}
+
+.output{
+width:80%;
+margin:auto;
+margin-top:30px;
+border-radius:10px;
+border:1px solid #ccc;
+padding:20px;
+background-color:#edecd9;
+}
+
+.container .btn{
+width:50%;
+}
+
+.form-control{
+width:70%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h3 class="registration">Register</h3>
+
+<form>
+
+<div class="d-flex mb-2">
+<label class="p-2">First Name:</label>
+<input type="text" id="firstname" class="form-control"
+placeholder="Enter first name" onblur="validateFirst()" >
+</div>
+
+<p id="finfo" class="text-center"></p>
+
+<div class="d-flex mb-2">
+<label class="p-2">Last Name:</label>
+<input type="text" id="lastname" class="form-control"
+placeholder="Enter last name"  onblur="validateLast()" >
+</div>
+
+<p id="linfo" class="text-center"></p>
+
+<div class="d-flex justify-content-center">
+<button type="button" class="btn btn-primary mt-3" onclick="showName()">Register</button>
+</div>
+
+<p id="formmsg" class="text-center mt-2"></p>
+
+</form>
+
+</div>
+
+
+<div class="output">
+
+<table class="table table-dark table-striped table-hover">
+
+<thead>
+<tr>
+<th>Sl No</th>
+<th>First Name</th>
+<th>Last Name</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+</div>
+
+
+<script>
+
+  let users = [];
+
+ function validateFirst(){
+
+    let firstname = document.getElementById("firstname").value;
+    let pattern = /^[A-Za-z]+(?:\s[A-Za-z]+)*$/;
+
+ if(firstname === ""){
+    document.getElementById("finfo").innerHTML="First name required";
+    document.getElementById("finfo").style.color="red";
+    document.getElementById("lastname").disabled=true;
+ return;
+}
+
+ if(!pattern.test(firstname)){
+    document.getElementById("finfo").innerHTML="Only letters allowed";
+    document.getElementById("finfo").style.color="red";
+    document.getElementById("lastname").disabled=true;
+ return;
+}
+
+    document.getElementById("finfo").innerHTML="";
+    document.getElementById("lastname").disabled=false;
+
+}
+
+
+
+ function validateLast(){
+
+    let lastname = document.getElementById("lastname").value;
+    let pattern = /^[A-Za-z]+(?:\s[A-Za-z]+)*$/;
+
+  if(lastname === ""){
+    document.getElementById("linfo").innerHTML="Last name required";
+    document.getElementById("linfo").style.color="red";
+  return;
+}
+
+  if(!pattern.test(lastname)){
+    document.getElementById("linfo").innerHTML="Only letters allowed";
+    document.getElementById("linfo").style.color="red";
+ return;
+}
+
+ document.getElementById("linfo").innerHTML="";
+
+}
+
+
+
+ function showName(){
+
+   let firstname = document.getElementById("firstname").value;
+   let lastname = document.getElementById("lastname").value;
+
+ if(firstname==="" || lastname===""){
+   document.getElementById("formmsg").innerHTML="Please fill all fields";
+   document.getElementById("formmsg").style.color="red";
+ return;
+}
+
+   document.getElementById("formmsg").innerHTML="Registration successful";
+   document.getElementById("formmsg").style.color="green";
+
+ users.push({
+   firstname:firstname,
+   lastname:lastname
+});
+
+ displayTable();
+
+   document.querySelector("form").reset();
+   document.getElementById("lastname").disabled=true;
+
+}
+
+
+
+ function displayTable(){
+
+   let table = document.getElementById("tableBody");
+   let rows="";
+
+    for(let i=0;i<users.length;i++){
+
+       rows += "<tr>";
+       rows += "<td>"+(i+1)+"</td>";
+       rows += "<td>"+users[i].firstname+"</td>";
+       rows += "<td>"+users[i].lastname+"</td>";
+       rows += "<td><button class='btn btn-primary btn-sm' onclick='editName("+i+")'>Edit</button></td>";
+       rows += "</tr>";
+
+}
+
+ table.innerHTML = rows;
+
+}
+
+
+
+function editName(index){
+
+      document.getElementById("firstname").value = users[index].firstname;
+      document.getElementById("lastname").value = users[index].lastname;
+
+      document.getElementById("lastname").disabled=false;
+
+}
+
+</script>
+
+</body>
+</html>
